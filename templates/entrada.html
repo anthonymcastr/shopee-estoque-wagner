@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Entrada de pacote</h2>
+<form method="post" class="card">
+  <div class="row">
+    <label>Prateleira
+      <select name="prateleira">{% for s in cfg.SHELVES %}<option {{ 'selected' if s == sel.prateleira }}>{{ s }}</option>{% endfor %}</select></label>
+    <label>Nível
+      <select name="nivel">{% for n in range(1, cfg.LEVELS+1) %}<option {{ 'selected' if n == sel.nivel }}>{{ n }}</option>{% endfor %}</select></label>
+    <label>Posição
+      <select name="posicao">{% for n in range(1, cfg.SLOTS+1) %}<option {{ 'selected' if n == sel.posicao }}>{{ n }}</option>{% endfor %}</select></label>
+  </div>
+  <div class="titulo-campo">Tamanho do pacote</div>
+  <div class="tamanhos">
+    {% for t in cfg.TAMANHOS %}<label><input type="radio" name="tamanho" value="{{ t }}" required><span>{{ t }}</span></label>{% endfor %}
+  </div>
+  <label>Código de barras
+    <input class="codigo" name="codigo" autofocus autocomplete="off" placeholder="Aponte o leitor e dispare"></label>
+  <button>Guardar pacote</button>
+  <p class="dica">O leitor digita o código e envia Enter automaticamente. A localização escolhida é mantida para o próximo pacote.</p>
+</form>
+{% endblock %}

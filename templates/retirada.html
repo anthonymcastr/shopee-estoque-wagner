@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Retirada pelo cliente</h2>
+<form method="post" class="card">
+  <label>Código informado pelo cliente
+    <input class="codigo" name="codigo" autofocus autocomplete="off" placeholder="Digite ou escaneie o código"></label>
+  <button>Buscar pacote</button>
+</form>
+{% if r %}
+<div class="card resultado" style="margin-top:16px">
+  <h3>📦 {{ r.codigo }}</h3>
+  <div class="info"><span>📍</span><div><b>Localização</b><span class="pos">{{ r.posicao }}</span></div></div>
+  <div class="info"><span>📏</span><div><b>Tamanho</b>{{ r.tamanho }}</div></div>
+  <div class="info"><span>🕒</span><div><b>Entrou em</b>{{ r.entrada_em }}</div></div>
+  <div class="info"><span>⏳</span><div><b>Armazenado há</b>{{ r.tempo_armazenado }}</div></div>
+  <div class="info"><span>📲</span><div><b>Telegram</b>
+    {% if r.notificado %}<span class="badge ok">Notificação enviada</span>{% else %}<span class="badge erro">Falhou (retirada registrada)</span>{% endif %}</div></div>
+</div>
+{% endif %}
+{% endblock %}

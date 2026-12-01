@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f1a">
+<title>{{ loja_nome }} · Estoque</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="topo">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="" onerror="this.remove()">
+    <div>
+      <div class="nome">{{ loja_nome }}</div>
+      <div class="sub">Controle de estoque</div>
+    </div>
+    <div class="online"><i></i><span>SISTEMA ONLINE</span></div>
+  </div>
+  <nav>
+    <a href="/entrada" class="{{ 'ativo' if request.endpoint == 'entrada' }}">📥 Entrada</a>
+    <a href="/retirada" class="{{ 'ativo' if request.endpoint == 'retirada' }}">📤 Retirada</a>
+    <a href="/estoque" class="{{ 'ativo' if request.endpoint == 'estoque' }}">🗂️ Estoque</a>
+  </nav>
+</header>
+<main>
+  {% for cat, m in get_flashed_messages(with_categories=true) %}<div class="msg {{ cat }}">{{ m }}</div>{% endfor %}
+  {% block conteudo %}{% endblock %}
+</main>
+</body>
+</html>

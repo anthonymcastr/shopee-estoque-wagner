@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="topo-lista">
+  <h2 style="margin:0">Pacotes armazenados</h2>
+  <span class="contador" id="contador">{{ itens|length }}</span>
+</div>
+
+<div class="filtros">
+  <button type="button" class="chip ativo" data-tam="">Todos <small>{{ itens|length }}</small></button>
+  {% for t in tamanhos %}<button type="button" class="chip" data-tam="{{ t }}">{{ t }} <small>{{ contagem[t] }}</small></button>{% endfor %}
+</div>
+
+<input id="busca" placeholder="🔎 Filtrar por código ou posição..." autocomplete="off" style="margin-bottom:12px">
+
+<div class="tabela card" style="padding:0">
+<table id="tab">
+  <tr><th>Código</th><th>Posição</th><th>Tamanho</th><th>Entrada</th><th>Tempo</th></tr>
+  {% for i in itens %}<tr data-tamanho="{{ i.tamanho }}"><td>{{ i.codigo }}</td><td class="pos">{{ i.posicao }}</td><td><span class="badge tam">{{ i.tamanho }}</span></td><td>{{ i.entrada_em }}</td><td>{{ i.tempo_armazenado }}</td></tr>{% endfor %}
+</table>
+<div id="vazio">Nenhum pacote encontrado.</div>
+</div>
+
+<script>
+var tamanhoAtivo = '';
+var linhas = Array.prototype.slice.call(document.querySelectorAll('#tab tr[data-tamanho]'));
+
+function aplicar() {
+  var q = document.getElementById('busca').value.toLowerCase();
+  var visiveis = 0;
+  linhas.forEach(function (tr) {
+    var ok = (tamanhoAtivo === '' || tr.dataset.tamanho === tamanhoAtivo) &&
+             tr.textContent.toLowerCase().includes(q);
+    tr.style.display = ok ? '' : 'none';
+    if (ok) visiveis++;
+  });
+  document.getElementById('contador').textContent = visiveis;
+  document.getElementById('vazio').style.display = visiveis === 0 ? 'block' : 'none';
+}
+
+document.querySelectorAll('.chip').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('ativo'); });
+    b.classList.add('ativo');
+    tamanhoAtivo = b.dataset.tam;
+    aplicar();
+  });
+});
+document.getElementById('busca').addEventListener('input', aplicar);
+</script>
+{% endblock %}
