@@ -146,4 +146,4 @@ Código: BR1234567890123
 3. **Integração com n8n** para enviar também por WhatsApp/e-mail e exportar relatórios para Google Sheets.
 
 ---
-Desenvolvido por **Anthony Castro**.
+Desenvolvido por **Anthony Castro** & **Christiano Ferraz**.
