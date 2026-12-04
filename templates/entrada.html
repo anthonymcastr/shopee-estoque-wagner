@@ -3,11 +3,11 @@
 <h2>Entrada de pacote</h2>
 <form method="post" class="card">
   <div class="row">
-    <label>Prateleira
+    <label>Sequência
       <select name="prateleira">{% for s in cfg.SHELVES %}<option {{ 'selected' if s == sel.prateleira }}>{{ s }}</option>{% endfor %}</select></label>
     <label>Nível
       <select name="nivel">{% for n in range(1, cfg.LEVELS+1) %}<option {{ 'selected' if n == sel.nivel }}>{{ n }}</option>{% endfor %}</select></label>
-    <label>Posição
+    <label>Prateleira
       <select name="posicao">{% for n in range(1, cfg.SLOTS+1) %}<option {{ 'selected' if n == sel.posicao }}>{{ n }}</option>{% endfor %}</select></label>
   </div>
   <div class="titulo-campo">Tamanho do pacote</div>

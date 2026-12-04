@@ -14,7 +14,7 @@
 
 <div class="tabela card" style="padding:0">
 <table id="tab">
-  <tr><th>Código</th><th>Posição</th><th>Tamanho</th><th>Entrada</th><th>Tempo</th></tr>
+  <tr><th>Código</th><th>Localização</th><th>Tamanho</th><th>Entrada</th><th>Tempo</th></tr>
   {% for i in itens %}<tr data-tamanho="{{ i.tamanho }}"><td>{{ i.codigo }}</td><td class="pos">{{ i.posicao }}</td><td><span class="badge tam">{{ i.tamanho }}</span></td><td>{{ i.entrada_em }}</td><td>{{ i.tempo_armazenado }}</td></tr>{% endfor %}
 </table>
 <div id="vazio">Nenhum pacote encontrado.</div>

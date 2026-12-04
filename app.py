@@ -73,7 +73,7 @@ def montar_payload(p):
     """Transforma a linha do banco no JSON usado na tela, na API e na mensagem."""
     return {
         "codigo": p["codigo"],
-        "posicao": f"Prateleira {p['prateleira']} · Nível {p['nivel']} · Posição {p['posicao']}",
+        "posicao": f"Sequência {p['prateleira']} · Nível {p['nivel']} · Prateleira {p['posicao']}",
         "tamanho": p["tamanho"],
         "entrada_em": _local(p["entrada_em"]).strftime("%d/%m/%Y %H:%M"),
         "tempo_armazenado": _tempo_armazenado(p["entrada_em"]),
@@ -133,9 +133,9 @@ def entrada():
             if sel["tamanho"] not in config.TAMANHOS:
                 raise ValueError("Selecione o tamanho do pacote.")
             if sel["prateleira"] not in config.SHELVES:
-                raise ValueError("Prateleira inválida.")
+                raise ValueError("Sequência inválida")
             if not (1 <= sel["nivel"] <= config.LEVELS and 1 <= sel["posicao"] <= config.SLOTS):
-                raise ValueError("Nível ou posição fora do limite configurado.")
+                raise ValueError("Nível ou prateleira fora do limite configurado.")
             codigo = normalizar_codigo(request.form.get("codigo"))
             db.registrar_entrada(codigo, **sel)
             payload = montar_payload(db.buscar_armazenado(codigo))
